@@ -4,9 +4,7 @@
 
 Aplikasi ini dikembangkan sebagai proyek Tugas Akhir mata kuliah Komputasi Statistik oleh Kelompok 2, Program Studi Statistika, Universitas Negeri Jakarta.
 
-<p align="center">
-  **[Buka APP DEWA](https://appdewabykelompok2stat23unj.shinyapps.io/APPDEWAbyKelompok2Stat23UNJ/)**
-</p>
+**[Buka APP DEWA](https://appdewabykelompok2stat23unj.shinyapps.io/APPDEWAbyKelompok2Stat23UNJ/)**
 
 ---
 
