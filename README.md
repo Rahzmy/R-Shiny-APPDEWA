@@ -1,10 +1,10 @@
-# APP DEWA — Aplikasi Peramalan Deret Waktu
+# SANTAPAN NUSANTARA RETAIL — Customer Personality Analysis & BI Dashboard
 
-**APP DEWA (Aplikasi Peramalan Deret Waktu)** merupakan aplikasi berbasis web yang dikembangkan menggunakan **R Shiny** untuk membantu pengguna melakukan eksplorasi data deret waktu, menerapkan beberapa metode pemulusan (*smoothing*), serta mengevaluasi hasil peramalan.
+**Customer Personality Analysis & BI Dashboard** merupakan aplikasi intelijen bisnis (*Business Intelligence*) berbasis web yang dikembangkan menggunakan **R Shiny** untuk membantu mengeksplorasi perilaku pelanggan, mengevaluasi performa bauran pemasaran **4P (People, Product, Promotion, Place)**, memetakan segmentasi pelanggan, serta memantau kualitas data secara interaktif.
 
-Aplikasi ini dikembangkan sebagai proyek Tugas Akhir mata kuliah Komputasi Statistik oleh Kelompok 2, Program Studi Statistika, Universitas Negeri Jakarta.
+Proyek ini disusun sebagai portofolio analisis data *end-to-end* untuk studi kasus **PT Santapan Nusantara Retail** (skema Uji Kompetensi Data Analyst).
 
-**[Buka APP DEWA](https://appdewabykelompok2stat23unj.shinyapps.io/APPDEWAbyKelompok2Stat23UNJ/)**
+**[Buka Dashboard Interaktif](https://rahmadazmy.shinyapps.io/retail-marketing-4p-analytics-bnsp-project/)**
 
 ---
 
@@ -12,147 +12,151 @@ Aplikasi ini dikembangkan sebagai proyek Tugas Akhir mata kuliah Komputasi Stati
 
 1. [Gambaran Umum](#gambaran-umum)
 2. [Fitur Aplikasi](#fitur-aplikasi)
-3. [Metode Peramalan](#metode-peramalan)
-4. [Ukuran Evaluasi](#ukuran-evaluasi)
+3. [Kerangka Analisis 4P & Segmentasi](#kerangka-analisis-4p--segmentasi)
+4. [Temuan Utama & Rekomendasi Strategis](#temuan-utama--rekomendasi-strategis)
 5. [Teknologi dan Paket R](#teknologi-dan-paket-r)
-6. [Menjalankan Aplikasi Secara Lokal](#menjalankan-aplikasi-secara-lokal)
-7. [Panduan Penggunaan](#panduan-penggunaan)
-8. [Format dan Ketentuan Data](#format-dan-ketentuan-data)
-9. [Dataset Contoh: Historis BBCA 2015–2024](#dataset-contoh-historis-bbca-2015-2024)
-10. [Tim Pengembang](#tim-pengembang)
+6. [Struktur Repositori](#struktur-repositori)
+7. [Menjalankan Aplikasi Secara Lokal](#menjalankan-aplikasi-secara-lokal)
+8. [Panduan Penggunaan](#panduan-penggunaan)
+9. [Struktur dan Ketentuan Dataset](#struktur-dan-ketentuan-dataset)
+10. [Dokumentasi Pendukung](#dokumentasi-pendukung)
+11. [Penulis](#penulis)
 
 ---
 
 ## Gambaran Umum
 
-Analisis deret waktu (*time series*) menggunakan data yang dikumpulkan secara berurutan berdasarkan waktu. Pola historis, seperti kecenderungan tren dan pola musiman, dapat dimanfaatkan untuk memperkirakan nilai pada periode mendatang.
+Pemahaman terhadap karakteristik demografi, preferensi produk, respons promosi, dan pemilihan kanal belanja merupakan fondasi utama dalam merancang strategi pemasaran ritel yang tepat sasaran. Tanpa segmentasi yang jelas, alokasi anggaran promosi berisiko tidak efisien karena menyasar kelompok pelanggan yang kurang responsif.
 
-APP DEWA dikembangkan untuk mempermudah proses tersebut melalui antarmuka interaktif. Pengguna dapat mengunggah dataset sendiri dalam format CSV, menentukan pengaturan pembacaan data, melihat statistik deskriptif dan visualisasi, kemudian menjalankan metode peramalan yang tersedia.
+Dashboard **Santapan Nusantara Retail** dikembangkan untuk menjembatani proses audit data mentah hingga penyajian *insight* strategis melalui antarmuka interaktif. Pengguna dapat menyaring profil pelanggan berdasarkan tingkat pendidikan, status pernikahan, jumlah tanggungan anak, rentang pendapatan (*income*), *recency*, respons kampanye, maupun segmen bisnis secara *real-time*.
 
-Aplikasi ini ditujukan sebagai sarana pembelajaran dan eksplorasi metode peramalan deret waktu. Hasil ramalan merupakan estimasi berdasarkan data dan pengaturan model yang digunakan, sehingga tetap perlu ditafsirkan sesuai konteks permasalahan.
+Seluruh visualisasi dan metrik ringkasan diperbarui secara dinamis mengikuti filter yang dipilih, dilengkapi fitur unduh data terfilter dalam format CSV.
 
 ## Fitur Aplikasi
 
 | Menu | Fungsi |
 |---|---|
-| **Home** | Menampilkan pengenalan aplikasi dan petunjuk penggunaan. |
-| **Pengantar Materi** | Menyajikan konsep dasar deret waktu, metode peramalan, rumus, dan ukuran evaluasi. |
-| **Data & Statistik** | Mengunggah CSV, mengatur pemisah dan format data, mengurutkan observasi berdasarkan waktu, melihat tabel, statistik deskriptif, plot, dan dekomposisi. |
-| **Single Moving Average (SMA)** | Melakukan peramalan menggunakan rata-rata bergerak tunggal. |
-| **Double Moving Average (DMA)** | Melakukan peramalan menggunakan rata-rata bergerak ganda untuk data dengan tren linier. |
-| **Simple Exponential Smoothing (SES)** | Melakukan pemulusan eksponensial sederhana. |
-| **Holt's Exponential Smoothing (HES)** | Melakukan pemulusan eksponensial dengan komponen tren. |
-| **Holt-Winters' Exponential Smoothing (HwES)** | Melakukan pemulusan eksponensial dengan komponen level, tren, dan musiman. |
+| **Ringkasan 4P** | Menampilkan kartu KPI utama (Total Pelanggan, Median Income, Total Belanja 2 Tahun, dan Response Rate) beserta ikhtisar empat dimensi 4P. |
+| **PB1: People** | Menganalisis hubungan pendapatan, jumlah tanggungan anak, pendidikan, status pernikahan, dan kelompok usia terhadap nilai belanja pelanggan. |
+| **PB2 & PB3: Product & Promo** | Mengevaluasi kontribusi pendapatan per kategori produk, *acceptance rate* setiap gelombang kampanye (`Cmp1`–`Cmp5` & `Response`), perbandingan belanja responden vs non-responden, serta sensitivitas diskon. |
+| **PB4 & PB5: Place & Digital** | Membandingkan volume dan kurva belanja antar kanal (`Toko Fisik`, `Website`, `Katalog`) serta menganalisis hubungan kunjungan website bulanan terhadap pembelian web dan transaksi diskon. |
+| **Segmentasi Bisnis** | Menyajikan perbandingan pangsa populasi vs kontribusi *revenue*, proporsi kategori produk, dan rata-rata transaksi kanal pada empat segmen pelanggan. |
+| **Insight & Rekomendasi** | Merangkum sintesis temuan lintas dimensi, evaluasi korelasi vs kausalitas beserta faktor pengganggu (*confounder*), serta tabel rekomendasi strategis terukur. |
+| **PB6: Kualitas Data** | Menampilkan audit kualitas dataset aktif secara dinamis, *Data Cleaning Log*, serta pratinjau interaktif dataset bersih. |
 
-Pada bagian hasil analisis, aplikasi menyediakan:
-- Plot data aktual, nilai *fitted*, dan hasil ramalan.
-- Detail model dan parameter yang digunakan.
-- Tabel perbandingan data aktual, nilai *fitted*, dan residual.
-- Tabel hasil ramalan untuk beberapa periode ke depan.
-- Ukuran evaluasi model yang dihasilkan oleh fungsi `accuracy()` dari paket `forecast`.
+Pada panel sisi (*sidebar*), aplikasi menyediakan kontrol filter global:
+- Filter **Pendidikan**, **Status Pernikahan**, dan **Tanggungan Anak**.
+- Penggeser (*slider*) **Rentang Income ($)** dan **Recency (Hari Terakhir)**.
+- Filter **Respons Kampanye Terakhir** dan **Filter Segmen**.
+- Tombol **Reset Filter** dan **Unduh CSV** untuk mengekspor subset data hasil penyaringan.
 
-## Metode Peramalan
+## Kerangka Analisis 4P & Segmentasi
 
-APP DEWA menyediakan lima metode berikut.
+Analisis pada proyek ini disusun mengikuti enam pertanyaan bisnis utama (`PB1`–`PB6`) dan aturan segmentasi berbasis data:
 
-### 1. Single Moving Average (SMA)
+### 1. Dimensi People (`PB1`)
+Mengidentifikasi profil demografi pelanggan (`Age`, `Education`, `Marital_Status`, `Income`, `Kidhome`, `Teenhome`) yang menghasilkan rata-rata dan total nilai belanja tertinggi selama periode pengamatan 2 tahun.
 
-SMA menghitung rata-rata dari sejumlah observasi terakhir. Metode ini umumnya digunakan untuk data yang relatif stabil dan tidak menunjukkan tren atau pola musiman yang kuat.
+### 2. Dimensi Product (`PB2`)
+Memetakan distribusi dan pangsa belanja pada enam kategori produk (`MntWines`, `MntFruits`, `MntMeatProducts`, `MntFishProducts`, `MntSweetProducts`, `MntGoldProds`) untuk mengetahui produk penggerak utama pendapatan.
 
-### 2. Double Moving Average (DMA)
+### 3. Dimensi Promotion (`PB3`)
+Mengukur tingkat penerimaan (*acceptance rate*) pada lima kampanye historis (`AcceptedCmp1`–`AcceptedCmp5`) dan kampanye terakhir (`Response`), membandingkan nilai belanja responden dengan non-responden, serta menguji kaitan transaksi diskon (`NumDealsPurchases`) terhadap total belanja.
 
-DMA menerapkan proses rata-rata bergerak sebanyak dua kali. Metode ini dikembangkan untuk menangani data yang memiliki kecenderungan tren linier.
+### 4. Dimensi Place & Digital (`PB4` & `PB5`)
+Mengevaluasi volume transaksi dan nilai belanja di tiga kanal penjualan (`NumStorePurchases`, `NumWebPurchases`, `NumCatalogPurchases`), serta menguji pola kunjungan website bulanan (`NumWebVisitsMonth`) berdasarkan kelompok pendapatan.
 
-### 3. Simple Exponential Smoothing (SES)
+### 5. Aturan Segmentasi Pelanggan
+Berdasarkan nilai median pendapatan (`Income`), median total belanja (`Total_Spending`), dan keberadaan tanggungan anak (`Total_Children`), pelanggan dikelompokkan ke dalam empat segmen:
+- **1. VIP High-Spenders:** Belanja di atas atau sama dengan median, tanpa tanggungan anak (`Total_Children == 0`).
+- **2. Affluent Family:** Belanja di atas atau sama dengan median, memiliki tanggungan anak (`Total_Children > 0`).
+- **3. Potential / Under-Monetized:** Belanja di bawah median, namun memiliki pendapatan di atas atau sama dengan median.
+- **4. Budget / Deal-Oriented:** Pendapatan dan nilai belanja berada di bawah median.
 
-SES memberikan bobot lebih besar pada observasi terbaru dengan pembobotan yang menurun secara eksponensial. Metode ini sesuai untuk data tanpa tren dan pola musiman yang jelas.
+> **Catatan:** Pembagian kelompok pendapatan (`Income Rendah`, `Income Menengah`, `Income Tinggi`) dihitung menggunakan batas kuantil global dari dataset utama agar konsisten saat pengguna mempersempit filter di sidebar.
 
-Pengguna dapat memilih parameter pemulusan secara otomatis atau memasukkan nilai alpha secara manual.
+## Temuan Utama & Rekomendasi Strategis
 
-### 4. Holt's Exponential Smoothing (HES)
-
-Metode Holt merupakan pengembangan SES yang memperhitungkan dua komponen, yaitu level dan tren. Metode ini digunakan untuk data yang memiliki tren, tetapi tidak memiliki pola musiman.
-
-Pengguna dapat memilih parameter secara otomatis atau mengatur alpha dan beta secara manual.
-
-### 5. Holt-Winters' Exponential Smoothing (HwES)
-
-Metode Holt-Winters memperhitungkan komponen level, tren, dan musiman. Aplikasi menyediakan pilihan pola musiman **additive** dan **multiplicative**, serta pengaturan frekuensi musiman.
-
-Pengguna juga dapat memilih estimasi parameter otomatis atau memasukkan alpha, beta, dan gamma secara manual.
-
-> **Catatan:** Kesesuaian metode bergantung pada karakteristik data. Pemilihan metode, frekuensi, dan parameter perlu mempertimbangkan pola serta interval observasi pada dataset.
-
-## Ukuran Evaluasi
-
-Kinerja model ditampilkan melalui ukuran evaluasi yang disediakan oleh paket `forecast`, antara lain:
-
-| Ukuran | Penjelasan | Interpretasi umum |
-|---|---|---|
-| **ME (Mean Error)** | Rata-rata kesalahan bertanda antara nilai aktual dan hasil estimasi. | Nilai mendekati nol menunjukkan bias rata-rata yang kecil. |
-| **RMSE (Root Mean Squared Error)** | Akar dari rata-rata kuadrat kesalahan. | Semakin kecil nilainya, semakin kecil kesalahan kuadrat dalam satuan data. |
-| **MAE (Mean Absolute Error)** | Rata-rata nilai absolut kesalahan. | Semakin kecil nilainya, semakin kecil rata-rata kesalahan absolut. |
-| **MAPE (Mean Absolute Percentage Error)** | Rata-rata kesalahan absolut dalam bentuk persentase. | Semakin kecil nilainya, semakin kecil kesalahan relatif; tidak sesuai jika nilai aktual nol. |
-
-Perbandingan nilai evaluasi sebaiknya dilakukan pada data dan skema evaluasi yang sama. Nilai evaluasi yang ditampilkan aplikasi berasal dari perhitungan `accuracy()` terhadap objek model yang dibentuk.
+| Prioritas | Segmen Target | Temuan & Tindakan Strategis | Kanal Fokus | Target KPI Terukur |
+|---|---|---|---|---|
+| **P1 (Utama)** | **VIP High-Spenders & Affluent Family** | Mendominasi porsi *revenue* dengan preferensi pada `Wines` dan `MeatProducts`. Bangun program loyalitas *VIP Wine & Gourmet Club* dengan paket *bundling* tanpa diskon massal. | Katalog & Toko Fisik | Retensi VIP $\ge 90\%$ dan kenaikan *Average Order Value* (AOV) $10\%\text{--}15\%$ dalam 2 kuartal. |
+| **P2 (Tinggi)** | **Budget / Deal-Oriented** | Kunjungan web bulanan tinggi berkorelasi dengan pembelian diskon (`NumDealsPurchases`), bukan nilai belanja besar. Terapkan promo diskon bertingkat (*minimum-spend bundle*) dan *retargeting* pengunjung web $> 5\times$/bulan. | Website & CRM | Kenaikan konversi kunjungan web menjadi pembeli sebesar $15\%\text{--}20\%$ dalam 3 bulan. |
+| **P3 (Menengah)** | **Potential / Under-Monetized** | Responden kampanye mencatat belanja median hampir $3\times$ lipat non-responden, namun kampanye seragam kurang efisien. Terapkan *A/B Testing* berbasis segmen disertai pencatatan biaya per kontak. | Omnichannel (CRM) | Efisiensi biaya promosi hingga $25\%$ dan kenaikan *acceptance rate* $\ge 20\%$. |
 
 ## Teknologi dan Paket R
 
-Aplikasi dikembangkan menggunakan bahasa pemrograman **R** dengan kerangka kerja **Shiny**.
+Aplikasi dikembangkan menggunakan bahasa pemrograman **R** dengan kerangka kerja **Shiny** dan antarmuka modern **bslib**.
 
 Paket utama yang digunakan:
 
 | Paket | Kegunaan dalam aplikasi |
 |---|---|
-| `shiny` | Membangun antarmuka dan reaktivitas aplikasi web. |
-| `shinydashboard` | Menyusun tampilan dashboard dan navigasi. |
-| `ggplot2` | Membuat visualisasi data. |
-| `DT` | Menampilkan tabel interaktif. |
-| `forecast` | Menjalankan metode peramalan dan menghitung evaluasi model. |
-| `TTR` | Menghitung *Simple Moving Average* untuk SMA dan DMA. |
-| `readr` | Mendukung kebutuhan pembacaan data. |
-| `scales` | Mendukung pemformatan skala angka. |
-| `dplyr` | Membantu manipulasi dan pengurutan data. |
+| `shiny` | Membangun kerangka aplikasi web interaktif dan logika reaktif. |
+| `bslib` | Menyusun tata letak *navbar*, kartu (*card*), *value box*, dan tema Bootstrap 5. |
+| `dplyr` | Melakukan penyaringan, pengelompokan, dan agregasi data. |
+| `tidyr` | Mengubah struktur tabel (*pivoting*) untuk kebutuhan visualisasi. |
+| `ggplot2` | Membuat grafik batang, sebaran (*scatter/jitter*), dan kurva pemulusan (*loess*). |
+| `stringr` | Membersihkan dan memformat label teks kategori. |
+| `tibble` | Menyusun tabel ringkasan audit dan rekomendasi strategis. |
+| `readr` | Membaca dataset CSV secara otomatis dengan deteksi pemisah kolom. |
+| `scales` | Memformat angka ribuan, mata uang, dan persentase pada grafik maupun KPI. |
+| `lubridate` | Mengonversi kolom tanggal pendaftaran pelanggan (`Dt_Customer`) dan menghitung usia. |
+| `DT` | Menampilkan tabel interaktif *Data Cleaning Log* dan pratinjau dataset bersih. |
+
+## Struktur Repositori
+
+```text
+retail-marketing-4p-analytics-bnsp-project/
+├── app.R                                # Kode utama aplikasi Dashboard Interaktif R Shiny
+├── eda_data_cleaning.Rmd                # Script lengkap audit kualitas data, cleaning, EDA & segmentasi
+├── eda_data_cleaning.html               # Laporan HTML hasil render R Markdown
+├── marketing_campaign_peserta.csv       # Dataset utama Customer Personality Analysis
+├── output/                              # Direktori artefak CSV (dataset bersih, log audit) & grafik
+├── docs/
+│   ├── Laporan_Hasil_Analisis_Data_Customer_Personality.pdf
+│   └── Presentasi_Hasil_Analisis_Data_Customer_Personality.pptx
+├── LICENSE
+└── README.md
+```
 
 ## Menjalankan Aplikasi Secara Lokal
 
 ### Prasyarat
 
-- R telah terpasang.
-- RStudio (disarankan, tetapi tidak wajib).
-- Koneksi internet diperlukan jika aplikasi memuat aset latar belakang dari URL eksternal.
+- **R** (versi 4.3 atau lebih baru disarankan) telah terpasang.
+- **RStudio** (disarankan untuk mempermudah proses *render* R Markdown dan menjalankan Shiny).
 
 ### 1. Unduh atau klon repositori
 
-Jika proyek tersedia dalam repositori Git, klon repositori tersebut:
+Klon repositori ini ke komputer lokal Anda:
 
 ```bash
-git clone <URL_REPOSITORI>
+git clone https://github.com/rahmadazmy/retail-marketing-4p-analytics-bnsp-project.git
 ```
 
 Masuk ke direktori proyek:
 
 ```bash
-cd <NAMA_FOLDER_PROYEK>
+cd retail-marketing-4p-analytics-bnsp-project
 ```
-
-Ganti `<URL_REPOSITORI>` dan `<NAMA_FOLDER_PROYEK>` sesuai alamat repositori dan nama folder proyek yang digunakan.
 
 ### 2. Pasang paket yang dibutuhkan
 
-Jalankan kode berikut pada konsol R:
+Jalankan perintah berikut pada konsol R:
 
 ```r
 packages <- c(
   "shiny",
-  "shinydashboard",
+  "bslib",
+  "dplyr",
+  "tidyr",
   "ggplot2",
-  "DT",
-  "forecast",
-  "TTR",
+  "stringr",
+  "tibble",
   "readr",
   "scales",
-  "dplyr"
+  "lubridate",
+  "DT"
 )
 
 installed <- rownames(installed.packages())
@@ -163,101 +167,68 @@ if (length(to_install) > 0) {
 }
 ```
 
-### 3. Jalankan aplikasi
+### 3. Hasilkan dataset bersih (Opsional)
 
-Simpan kode aplikasi dalam file bernama `app.R`, kemudian jalankan:
+Jika ingin mereproduksi proses pembersihan data dari awal dan memperbarui isi folder `output/`, jalankan:
 
 ```r
-shiny::runApp()
+rmarkdown::render("eda_data_cleaning.Rmd")
 ```
 
-Jika file berada di direktori lain, tentukan lokasi folder aplikasi:
+### 4. Jalankan aplikasi dashboard
+
+Jalankan aplikasi dari folder utama proyek:
 
 ```r
-shiny::runApp("path/ke/folder/aplikasi")
+shiny::runApp("app.R")
 ```
 
 ## Panduan Penggunaan
 
-1. Buka [APP DEWA](https://appdewabykelompok2stat23unj.shinyapps.io/APPDEWAbyKelompok2Stat23UNJ/) atau jalankan aplikasi secara lokal.
-2. Masuk ke menu **Data & Statistik**.
-3. Unggah dataset dengan format `.csv`.
-4. Tentukan **Pemisah Data** sesuai struktur file, yaitu koma (`,`) atau titik koma (`;`).
-5. Pilih **Kolom Tanggal** jika data menggunakan tanggal kalender.
-6. Tentukan **Format Tanggal** yang sesuai dengan isi kolom. Jika data tidak memiliki tanggal kalender dan hanya berupa urutan observasi, pilih opsi **Periode (1, 2, 3, ...)**.
-7. Tentukan **Format Angka dalam File**:
-   - `1.000,00`: titik sebagai pemisah ribuan dan koma sebagai desimal.
-   - `1,000.00`: koma sebagai pemisah ribuan dan titik sebagai desimal.
-8. Periksa hasil pembacaan pada tab **Tabel Data** dan tinjau statistik deskriptif.
-9. Gunakan tab **Plot & Dekomposisi** untuk melihat pola data. Atur variabel, frekuensi, dan tipe dekomposisi jika diperlukan.
-10. Pilih metode peramalan melalui menu sidebar.
-11. Pilih variabel yang akan diramal, atur parameter, dan tentukan jumlah periode ramalan.
-12. Tekan tombol **Jalankan Analisis**.
-13. Tinjau plot, detail model, tabel perbandingan, tabel ramalan, dan ukuran evaluasinya.
+1. Buka **[Dashboard Santapan Nusantara Retail](https://rahmadazmy.shinyapps.io/retail-marketing-4p-analytics-bnsp-project/)** atau jalankan aplikasi secara lokal.
+2. Tinjau metrik utama pada tab **Ringkasan 4P** untuk memperoleh gambaran umum populasi, pendapatan, total belanja, dan tingkat respons kampanye.
+3. Gunakan panel **Filter Eksplorasi Data** di sisi kiri untuk membatasi analisis berdasarkan pendidikan, status pernikahan, tanggungan anak, rentang pendapatan, *recency*, respons kampanye, atau segmen tertentu.
+4. Jelajahi tab **PB1: People**, **PB2 & PB3: Product & Promo**, dan **PB4 & PB5: Place & Digital** untuk membaca ringkasan jawaban dinamis pada banner atas serta melihat detail visualisasinya.
+5. Buka tab **Segmentasi Bisnis** untuk membandingkan kontribusi pendapatan dan preferensi produk di tiap segmen pelanggan.
+6. Tinjau tab **Insight & Rekomendasi** untuk melihat sintesis kausalitas, variabel pengganggu (*confounder*), serta rencana aksi pemasaran.
+7. Gunakan tab **PB6: Kualitas Data** untuk memeriksa ringkasan audit data aktif, riwayat pembersihan data, atau menekan tombol **Unduh CSV** di sidebar untuk menyimpan data terfilter.
 
-## Format dan Ketentuan Data
+## Struktur dan Ketentuan Dataset
 
-Aplikasi menerima file **CSV**. Beberapa hal yang perlu diperhatikan:
+Aplikasi secara otomatis mendeteksi file dataset bersih di folder `output/` (`marketing_campaign_prepared.csv` atau `marketing_campaign_clean.csv`), dan akan beralih ke `marketing_campaign_peserta.csv` apabila file olahan belum tersedia.
 
-- File harus memiliki nama kolom pada baris pertama.
-- Pilih pemisah kolom sesuai isi file.
-- Kolom tanggal harus menggunakan salah satu format yang tersedia pada aplikasi: `dd/mm/yyyy`, `mm/dd/yyyy`, `yyyy-mm-dd`, atau `yyyy/mm/dd`.
-- Untuk data berbasis urutan, gunakan opsi **Periode**.
-- Kolom yang akan dianalisis sebagai variabel peramalan harus dapat dikenali sebagai numerik setelah proses konversi.
-- Format angka harus dipilih sesuai pemisah ribuan dan desimal pada file.
-- Aplikasi mengurutkan data berdasarkan kolom tanggal atau periode dan mengabaikan baris yang tidak memiliki tanggal/periode valid.
-- Untuk analisis peramalan, pilih variabel numerik dengan observasi valid yang memadai. Fungsi pembentukan deret waktu pada aplikasi mensyaratkan minimal empat observasi non-NA.
-
-**Perhatian mengenai format angka khusus:** kode aplikasi secara eksplisit menangani akhiran `%`, `k`, dan `M` pada nilai numerik. Akhiran lain, misalnya `B` pada notasi volume, belum ditangani secara khusus. Bersihkan atau konversikan nilai tersebut terlebih dahulu sebelum memilih kolomnya untuk analisis numerik. Pastikan pula tidak ada nilai teks yang tercampur dalam kolom numerik.
-
-## Dataset Contoh: Historis BBCA 2015–2024
-
-Proyek ini menyertakan file contoh **`Sample (Data Historis BBCA 2015-2024).csv`** untuk mencoba proses unggah dan eksplorasi data pada aplikasi.
-
-Ringkasan struktur file contoh:
+Ringkasan struktur dataset utama:
 
 | Informasi | Keterangan |
 |---|---|
-| Jumlah observasi | 120 baris |
-| Jumlah kolom | 7 kolom |
-| Rentang waktu pada nama dataset | 2015–2024 |
-| Kolom waktu | `Tanggal` |
-| Kolom lainnya | `Terakhir`, `Pembukaan`, `Tertinggi`, `Terendah`, `Vol.`, `Perubahan%` |
-| Pemisah file | Koma (`,`) |
-| Format tanggal pada sampel | `dd/mm/yyyy` |
-| Format angka harga | Notasi Indonesia, misalnya `9.675` |
+| Jumlah observasi bersih | 2.240 pelanggan unik (setelah penghapusan 2 baris duplikat dari 2.242 baris mentah) |
+| Variabel demografi | `ID`, `Year_Birth`, `Education`, `Marital_Status`, `Income`, `Kidhome`, `Teenhome`, `Dt_Customer`, `Recency` |
+| Variabel belanja produk (2 tahun) | `MntWines`, `MntFruits`, `MntMeatProducts`, `MntFishProducts`, `MntSweetProducts`, `MntGoldProds` |
+| Variabel kanal & diskon | `NumDealsPurchases`, `NumWebPurchases`, `NumCatalogPurchases`, `NumStorePurchases`, `NumWebVisitsMonth` |
+| Variabel respons kampanye | `AcceptedCmp1`, `AcceptedCmp2`, `AcceptedCmp3`, `AcceptedCmp4`, `AcceptedCmp5`, `Response`, `Complain` |
 
-**Pengaturan awal yang disarankan untuk mencoba file contoh:**
+**Catatan pembersihan data yang diterapkan otomatis:**
+- Penyeragaman kategori `Education` (*Title Case*) serta penggabungan label minor `Marital_Status` (`Alone` $\rightarrow$ `Single`; `Absurd` & `YOLO` $\rightarrow$ `Other`).
+- Penanganan nilai ekstrem `Income` ($\ge 200.000$) dan usia tidak valid ($< 18$ atau $> 100$ tahun) agar tidak mendistorsi perhitungan statistik dan grafik.
 
-- Pemisah Data: **Koma (`,`)**.
-- Kolom Tanggal: **Tanggal**.
-- Format Tanggal: **dd/mm/yyyy**.
-- Format Angka: **1.000,00 (Titik ribuan, Koma desimal)**.
+## Dokumentasi Pendukung
 
-Untuk percobaan awal, kolom **Terakhir** dapat dipilih sebagai variabel peramalan. Kolom `Vol.` berisi notasi volume seperti `1,35B`; karena akhiran `B` belum didukung oleh fungsi konversi angka pada kode aplikasi, kolom tersebut perlu dikonversi terlebih dahulu apabila ingin dianalisis sebagai variabel numerik.
+Selain kode aplikasi dan skrip analisis, repositori ini dilengkapi dokumen laporan dan presentasi pada direktori `docs/`:
 
-Dataset contoh digunakan untuk demonstrasi penggunaan aplikasi. Pastikan sumber, definisi, dan periode data diperiksa kembali sebelum menggunakan hasil analisis untuk keperluan penelitian atau pengambilan keputusan.
+- **Laporan Hasil Analisis Data (PDF):** [`docs/Laporan_Hasil_Analisis_Data_Customer_Personality.pdf`](docs/Laporan_Hasil_Analisis_Data_Customer_Personality.pdf)
+- **Presentasi Hasil Analisis Data (PPTX):** [`docs/Presentasi_Hasil_Analisis_Data_Customer_Personality.pptx`](docs/Presentasi_Hasil_Analisis_Data_Customer_Personality.pptx)
 
-## Tim Pengembang
+## Penulis
 
-**Kelompok 2 — Komputasi Statistik**  
+**Rahmad Azmy Rizkiyansyah D.**  
 Program Studi Statistika  
 Fakultas Matematika dan Ilmu Pengetahuan Alam  
 Universitas Negeri Jakarta
-
-| No. | Nama | NIM |
-|---:|---|---|
-| 1 | Rahmad Azmy Rizkiyansyah D. | 1314623054 |
-| 2 | Pandu Tegar Faradian | 1314623005 | 
-| 3 | Nabilah Rahma Fauziah | 1314623034 |
-| 4 | Kelly Audryna Salsabilla | 1314623057 |
-| 5 | Shabrina Ghaisani Putri | 1314623026 |
-| 6 | Yoshua Fernando Purba | 1314623061 |
 
 ---
 
 ## Tautan Aplikasi
 
-**[APP DEWA — Aplikasi Peramalan Deret Waktu](https://appdewabykelompok2stat23unj.shinyapps.io/APPDEWAbyKelompok2Stat23UNJ/)**
+**[Santapan Nusantara Retail — Customer Personality Analysis & BI Dashboard](https://rahmadazmy.shinyapps.io/retail-marketing-4p-analytics-bnsp-project/)**
 
-Terima kasih telah menggunakan APP DEWA. Semoga aplikasi ini dapat membantu proses pembelajaran, eksplorasi, dan penerapan metode peramalan deret waktu.
+Terima kasih telah meninjau proyek ini. Semoga dashboard dan dokumentasi analisis ini bermanfaat sebagai referensi eksplorasi data pemasaran ritel dan implementasi *Business Intelligence* berbasis R Shiny.
